@@ -6,6 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddTransient<ServiceHospitales>();
+builder.Services.AddTransient<ServiceEmpleados>();
 
 var app = builder.Build();
 
