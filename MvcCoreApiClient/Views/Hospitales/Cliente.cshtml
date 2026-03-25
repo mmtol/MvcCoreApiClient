@@ -1,0 +1,43 @@
+﻿<h1>Api Hospitales Cliente</h1>
+
+@section Scripts {
+    <script>
+        $(document).ready(function(){
+            $("#btnhospitales").click(function(){
+                let url = "https://apihospitales.azurewebsites.net/";
+                let request = "api/hospitales";
+                $.ajax({
+                    url: url + request,
+                    method: "GET",
+                    success: function(data){
+                        console.log("leyendo");
+                        var html = "";
+                        $.each(data, function(index, hospital){
+                            html += "<tr>";
+                                html += "<td>"+ hospital.nombre +"</td>";
+                                html += "<td>"+ hospital.direccion +"</td>";
+                                html += "<td>"+ hospital.telefono +"</td>";
+                                html += "<td>"+ hospital.camas +"</td>";
+                            html += "</tr>";
+                        })
+                        $("#tablahospitales tbody").html(html);
+                    }
+                })
+            })
+        })
+    </script>
+}
+
+<button id="btnhospitales">Load</button>
+
+<table id="tablahospitales" class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Direccion</th>
+            <th>Telefono</th>
+            <th>Camas</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>

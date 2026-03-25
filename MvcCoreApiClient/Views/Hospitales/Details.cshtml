@@ -1,0 +1,13 @@
+﻿@model Hospital
+
+<h1>Details</h1>
+
+<a asp-controller="Hospitales" asp-action="Servidor">Volver</a>
+
+@if (Model != null)
+{
+    <h2>Nombre: @Model.Nombre</h2>
+    <p>Direccion: @Model.Direccion</p>
+    <p>Telefono: @Model.Telefono</p>
+    <p>Camas: @Model.Camas</p>
+}

@@ -1,0 +1,32 @@
+﻿@model List<Hospital>
+
+<h1>Api Servidor Hospitales</h1>
+
+@if (Model != null)
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Direccion</th>
+                <th>Telefono</th>
+                <th>Camas</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Hospital hospital in Model)
+            {
+                <tr>
+                    <td>@hospital.Nombre</td>
+                    <td>@hospital.Direccion</td>
+                    <td>@hospital.Telefono</td>
+                    <td>@hospital.Camas</td>
+                    <td>
+                        <a asp-controller="Hospitales" asp-action="Details" asp-route-idhospital=@hospital.IdHospital>Details</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
